@@ -71,7 +71,7 @@ prepare_terraform_plugin() {
   archive_file="${TF_PLATFORM}.tar"
   plugins_dir="${ARTIFACTS_DIR}/.terraform.d/plugins"
 
-  gsutil cp "gs://terraform-internal-build/$(date +%Y%m%d)/${archive_file}" \
+  gcloud storage cp "gs://terraform-internal-build/$(date +%Y%m%d)/${archive_file}" \
     "${archive_file}"
   mkdir -p ${plugins_dir}
   tar xf "${archive_file}" -C "${plugins_dir}" "${TF_PLATFORM}"
